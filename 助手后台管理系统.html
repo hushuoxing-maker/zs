@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<!-- 
+  页面: G助手后台管理系统 - 登录页
+  功能: 吉利汽车经销商/服务商订单管理登录
+  优化: 移除了内联字体Base64以减小体积 (实际生产环境建议外链)
+-->
+<head>
+  <meta charset="utf-8">
+  <title>G助手后台管理系统</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=0.8,minimum-scale=1.0,user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- 禁用缓存 -->
+  <meta http-equiv="Expires" content="0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Cache" content="no-cache">
+
+  <!-- 
+    样式部分 (已精简)
+    注: 原代码中的字体Base64过长，此处保留结构但移除了冗长的数据
+  -->
+  <style>
+    /* 基础重置与工具类 */
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    /* 登录容器 */
+    .login-container {
+      width: 400px;
+      margin: 10% auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-title {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .login-form .form-item {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .login-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    .login-form input:focus {
+      border-color: #409EFF;
+      outline: none;
+    }
+
+    .login-form .captcha-row {
+      display: flex;
+    }
+
+    .login-form .captcha-row input {
+      flex: 1;
+      margin-right: 10px;
+    }
+
+    .login-form .captcha-btn {
+      padding: 10px 15px;
+      background: #409EFF;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .login-form .captcha-btn:hover {
+      background: #66b1ff;
+    }
+
+    .login-form .agreement {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .login-form .agreement input {
+      margin-right: 5px;
+    }
+
+    .login-form .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #E60012; /* 吉利红 */
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-form .submit-btn:hover {
+      background: #B3000E;
+    }
+
+    .login-form .switch-mode {
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .login-form .switch-mode a {
+      color: #409EFF;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    /* 字体图标占位 (实际项目中应引入iconfont.css) */
+    [class^="wsicon-"]::before {
+      font-family: 'iconfont';
+      margin-right: 5px;
+    }
+  </style>
+
+  <!-- 
+    为了代码简洁，此处移除了原代码中冗长的 @font-face Base64 数据。
+    实际部署时，请将这些字体文件单独保存为 .woff2 文件并外链引入，
+    或者如果必须内联，请放在单独的 CSS 文件中以利于维护。
+  -->
+  <!-- <link rel="stylesheet" href="path/to/your/font-icons.css"> -->
+
+</head>
+<body>
+
+  <!-- 模拟的登录界面结构 -->
+  <div class="login-container">
+    <h1 class="login-title">Hi，欢迎登录</h1>
+    
+    <form class="login-form" id="loginForm">
+      
+      <!-- 用户类型选择 -->
+      <div class="form-item">
+        <label for="userType">身份类型</label>
+        <select id="userType" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+          <option value="dealer">经销商</option>
+          <option value="service">服务商</option>
+          <option value="直营">直营店</option>
+        </select>
+      </div>
+
+      <!-- 验证码登录模式 -->
+      <div class="form-item">
+        <label>手机号</label>
+        <input type="text" placeholder="请输入手机号" />
+      </div>
+
+      <div class="form-item captcha-row">
+        <input type="text" placeholder="请输入验证码" />
+        <button type="button" class="captcha-btn">发送验证码</button>
+      </div>
+
+      <!-- 切换为账密登录 -->
+      <div class="form-item switch-mode">
+        <a href="#password-login">账密登录</a>
+      </div>
+
+      <!-- 协议勾选 -->
+      <div class="form-item agreement">
+        <input type="checkbox" id="agreement" checked />
+        <label for="agreement">我已阅读并同意《隐私协议》</label>
+      </div>
+
+      <!-- 登录按钮 -->
+      <button type="submit" class="submit-btn">登 录</button>
+
+    </form>
+  </div>
+
+  <!-- 
+    原始数据中的脚本逻辑 (模拟)
+    这里可以放置 Vue.js 初始化代码或表单提交逻辑
+  -->
+  <script>
+    // 简单的表单提交拦截示例
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('正在模拟登录...\n请在实际环境中调用后端API。');
+      // 此处应添加实际的登录逻辑
+    });
+  </script>
+
+</body>
+</html>
